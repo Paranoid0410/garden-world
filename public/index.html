@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>我的花园世界 · 江晚枫眠花名册</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #eaf9e7 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            color: #1e3a2f;
+        }
+
+        .garden-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 公会头部 */
+        .guild-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 1.2rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 28px rgba(0, 32, 0, 0.1);
+            border: 1px solid rgba(120, 180, 100, 0.4);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .guild-name-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fefce8;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02), 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .guild-name-area label {
+            font-weight: 600;
+            color: #2b5a2b;
+        }
+
+        #guildNameDisplay {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c6e2c;
+            background: transparent;
+            letter-spacing: 1px;
+        }
+
+        .stats-panel {
+            background: #fefce8;
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.5rem;
+            margin: 0 0 1.2rem 0;
+            border: 1px solid #d9e6b3;
+        }
+
+        .total-badge {
+            background: #2c5e2e;
+            color: white;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .flower-stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .stat-flower-item {
+            background: white;
+            border-radius: 60px;
+            padding: 0.4rem 1rem 0.4rem 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #d0e2b6;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .stat-flower-item:hover {
+            background: #f0f7e6;
+        }
+        .stat-flower-img {
+            width: 28px;
+            height: 28px;
+            object-fit: cover;
+            border-radius: 30px;
+        }
+        .delete-flower-btn {
+            background: none;
+            border: none;
+            color: #bc6f5e;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 5px;
+            padding: 0 4px;
+            border-radius: 20px;
+        }
+        .delete-flower-btn:hover {
+            color: #c23b22;
+            background: #ffe0db;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .search-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .search-box i {
+            color: #7d9e6b;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 0.9rem;
+            width: 100%;
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: #3b7a3e;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.3rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background: #2b5e2c;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e7e9db;
+            border: none;
+            color: #2d4a2a;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 20, 0, 0.1);
+            border: 1px solid #cbdfb1;
+        }
+
+        .card-header {
+            background: #f5fbe8;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddebc8;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1f4f2d;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .member-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #6f8f5c;
+            padding: 4px;
+            border-radius: 30px;
+            width: 30px;
+            height: 30px;
+        }
+
+        .icon-btn:hover {
+            background: #e2f0d6;
+        }
+
+        .delete-member {
+            color: #bc6f5e;
+        }
+
+        .flowers-list {
+            padding: 1rem 1.2rem;
+            background: #ffffff;
+            min-height: 120px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .flower-badge {
+            background: #f3f9ec;
+            border-radius: 40px;
+            padding: 0.3rem 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #d4e6bc;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .remove-flower {
+            background: none;
+            border: none;
+            color: #b38f6e;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-left: 4px;
+        }
+
+        .empty-flowers {
+            text-align: center;
+            color: #aac79a;
+            font-style: italic;
+            width: 100%;
+        }
+
+        .add-flower-area {
+            padding: 0.8rem 1.2rem 1.2rem;
+            border-top: 1px dashed #cde2b5;
+            background: #fefef7;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* 搜索式输入框样式 */
+        .search-flower-input {
+            flex: 3;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            border: 1px solid #c4dcae;
+            background: white;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .add-flower-btn {
+            background: #3b7a3e;
+            color: white;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .member-total {
+            padding: 0.5rem 1.2rem 1rem;
+            font-size: 0.75rem;
+            color: #558b2f;
+            border-top: 1px solid #eef3e4;
+            background: #fafef2;
+            text-align: right;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 {
+            margin-bottom: 1rem;
+        }
+        .modal-content input, .modal-content select {
+            width: 100%;
+            margin-top: 0.8rem;
+            padding: 0.6rem;
+            border-radius: 40px;
+            border: 1px solid #ccc;
+        }
+        /* 去除number输入框上下箭头 */
+        input.no-spinner::-webkit-outer-spin-button,
+        input.no-spinner::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input.no-spinner {
+            -moz-appearance: textfield;
+        }
+        .flower-preview {
+            margin-top: 10px;
+            text-align: center;
+        }
+        .flower-preview img {
+            max-width: 80px;
+            border-radius: 40px;
+        }
+        .owner-list {
+            margin-top: 12px;
+            max-height: 150px;
+            overflow-y: auto;
+            background: #f5f5e8;
+            border-radius: 20px;
+            padding: 10px;
+        }
+        .score-edit-area {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .score-edit-input {
+            width: 100px;
+            padding: 0.4rem;
+            border-radius: 40px;
+            border: 1px solid #c4dcae;
+            text-align: center;
+        }
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #58855c;
+        }
+        .share-btn {
+            background: #6c8f5c;
+        }
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .members-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="garden-container">
+    <!-- 公会头部：名称固定为“江晚枫眠” -->
+    <div class="guild-header">
+        <div class="guild-name-area">
+            <label><i class="fas fa-flag-checkered"></i> 公会名称</label>
+            <span id="guildNameDisplay">江晚枫眠</span>
+        </div>
+        <div style="display: flex; gap: 12px;">
+            <button id="shareLinkBtn" class="btn-primary share-btn"><i class="fas fa-link"></i> 复制分享链接</button>
+            <button id="addFlowerTypeBtn" class="btn-primary"><i class="fas fa-upload"></i> 上传花种</button>
+        </div>
+    </div>
+
+    <!-- 统计面板 -->
+    <div class="stats-panel" id="globalStatsPanel"></div>
+
+    <!-- 操作栏 -->
+    <div class="action-bar">
+        <div class="search-group">
+            <div class="search-box">
+                <i class="fas fa-user-friends"></i>
+                <input type="text" id="searchMemberInput" placeholder="按成员名称搜索...">
+            </div>
+            <div class="search-box">
+                <i class="fas fa-leaf"></i>
+                <input type="text" id="searchByFlowerInput" placeholder="按鲜花名称搜索成员...">
+            </div>
+        </div>
+        <div style="display: flex; gap: 12px;">
+            <button id="addMemberBtn" class="btn-primary"><i class="fas fa-user-plus"></i> 新成员</button>
+        </div>
+    </div>
+
+    <!-- 成员卡片列表 -->
+    <div id="membersGridContainer" class="members-grid"></div>
+    <footer><i class="fas fa-hand-sparkles"></i> 数据实时同步，多人可同时编辑。点击花种可查看详情并修改竞赛分数。</footer>
+</div>
+
+<!-- 添加花种模态框 -->
+<div id="flowerModal" class="modal">
+    <div class="modal-content">
+        <h3><i class="fas fa-seedling"></i> 添加新花种</h3>
+        <input type="text" id="newFlowerName" placeholder="花种名称 (例如: 蓝玫瑰)" autocomplete="off">
+        <select id="flowerGrade">
+            <option value="红花">红花</option>
+            <option value="橙花">橙花</option>
+            <option value="普花">普花</option>
+        </select>
+        <input type="text" id="flowerScore" placeholder="竞赛分数" class="no-spinner" pattern="\d*" inputmode="numeric">
+        <input type="file" id="flowerImageUpload" accept="image/*">
+        <div class="flower-preview" id="flowerPreview"></div>
+        <button id="confirmAddFlowerBtn" class="btn-primary">确认添加</button>
+        <button id="cancelModalBtn" class="btn-secondary" style="margin-top: 8px;">取消</button>
+    </div>
+</div>
+
+<!-- 花种详情模态框 -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <h3 id="detailTitle">花种详情</h3>
+        <div id="detailContent"></div>
+        <button id="closeDetailBtn" class="btn-secondary" style="margin-top: 15px;">关闭</button>
+    </div>
+</div>
+
+<script>
+    // ------------------- 后端API配置 -------------------
+    const API_BASE = window.location.origin;
+    let guildId = null;
+    let currentData = { flowerTypes: [], members: [] };
+    let pollInterval = null;
+    let isSaving = false;
+
+    // 搜索关键词
+    let memberNameKeyword = "";
+    let flowerNameKeyword = "";
+
+    // ------------------- 辅助函数 -------------------
+    function getUrlParam(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+
+    // 创建新公会
+    async function createNewGuild() {
+        try {
+            const res = await fetch(`${API_BASE}/api/guild`, { method: 'POST' });
+            const { id, data } = await res.json();
+            guildId = id;
+            currentData = data;
+            // 更新URL，不刷新页面
+            const newUrl = `${window.location.origin}${window.location.pathname}?id=${id}`;
+            window.history.replaceState({}, '', newUrl);
+        } catch (e) {
+            console.error('创建公会失败', e);
+            alert('无法连接服务器，请检查后端是否运行');
+        }
+    }
+
+    // 初始化公会ID
+    async function initGuildId() {
+        let id = getUrlParam('id');
+        if (id) {
+            guildId = id;
+            try {
+                const res = await fetch(`${API_BASE}/api/guild/${id}`);
+                if (res.ok) {
+                    currentData = await res.json();
+                    return;
+                } else if (res.status === 404) {
+                    await createNewGuild();
+                } else {
+                    throw new Error('加载失败');
+                }
+            } catch (e) {
+                console.error('加载公会失败', e);
+                await createNewGuild();
+            }
+        } else {
+            await createNewGuild();
+        }
+    }
+
+    // 保存当前数据到服务器
+    async function saveToServer() {
+        if (!guildId) return;
+        if (isSaving) return;
+        isSaving = true;
+        try {
+            await fetch(`${API_BASE}/api/guild/${guildId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ flowerTypes: currentData.flowerTypes, members: currentData.members })
+            });
+        } catch (e) {
+            console.error('保存失败', e);
+        } finally {
+            isSaving = false;
+        }
+    }
+
+    // 从服务器拉取最新数据（轮询）
+    async function fetchLatest() {
+        if (!guildId) return;
+        try {
+            const res = await fetch(`${API_BASE}/api/guild/${guildId}`);
+            if (res.ok) {
+                const newData = await res.json();
+                // 比较数据是否有变化，避免无意义刷新
+                if (JSON.stringify(newData) !== JSON.stringify(currentData)) {
+                    currentData = newData;
+                    renderAll();
+                }
+            }
+        } catch (e) {
+            console.error('拉取数据失败', e);
+        }
+    }
+
+    // 启动轮询
+    function startPolling() {
+        if (pollInterval) clearInterval(pollInterval);
+        pollInterval = setInterval(fetchLatest, 3000);
+    }
+
+    // 修改数据并自动保存
+    function modifyData(callback) {
+        callback();
+        renderAll();
+        saveToServer();
+    }
+
+    // ------------------- 数据操作函数 -------------------
+    function addNewMember() {
+        let name = prompt("新成员的游戏昵称:", "花语旅人");
+        if (!name || !name.trim()) return;
+        modifyData(() => {
+            const newId = Date.now() + "_" + Math.random().toString(36).substr(2, 6);
+            currentData.members.push({ id: newId, name: name.trim(), flowerIds: [] });
+        });
+    }
+
+    function addFlowerType(name, imageUrl, grade, score) {
+        modifyData(() => {
+            const newId = "f_" + Date.now() + "_" + Math.random().toString(36).substr(2, 4);
+            currentData.flowerTypes.push({ id: newId, name, imageUrl, grade, score });
+        });
+    }
+
+    function deleteFlower(flowerId) {
+        modifyData(() => {
+            currentData.flowerTypes = currentData.flowerTypes.filter(f => f.id !== flowerId);
+            currentData.members.forEach(m => {
+                m.flowerIds = m.flowerIds.filter(id => id !== flowerId);
+            });
+        });
+    }
+
+    function updateFlowerScore(flowerId, newScore) {
+        modifyData(() => {
+            const flower = currentData.flowerTypes.find(f => f.id === flowerId);
+            if (flower) flower.score = newScore;
+        });
+    }
+
+    // ------------------- 渲染函数 -------------------
+    function getFlowerStats() {
+        const stats = [];
+        currentData.flowerTypes.forEach(ft => {
+            const count = currentData.members.filter(m => m.flowerIds.includes(ft.id)).length;
+            stats.push({ ...ft, count });
+        });
+        stats.sort((a,b) => b.count - a.count);
+        return stats;
+    }
+
+    function renderGlobalStats() {
+        const stats = getFlowerStats();
+        const panel = document.getElementById("globalStatsPanel");
+        if (!panel) return;
+        let html = `<div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                        <div class="total-badge"><i class="fas fa-users"></i> 公会成员: ${currentData.members.length} 人</div>
+                        <div><i class="fas fa-chart-simple"></i> 花种人气榜 (点击查看详情)</div>
+                    </div>
+                    <div class="flower-stats-grid" id="flowerStatsGrid">`;
+        if (stats.length === 0) html += `<span>暂无花种数据，请上传花种~</span>`;
+        stats.forEach(stat => {
+            html += `<div class="stat-flower-item" data-flower-id="${stat.id}">
+                        <img class="stat-flower-img" src="${escapeHtml(stat.imageUrl)}" onerror="this.src='https://placehold.co/30x30/ccc?text=🌸'">
+                        <span>${escapeHtml(stat.name)}</span>
+                        <strong>${stat.count}人拥有</strong>
+                        <button class="delete-flower-btn" data-flower-id="${stat.id}" title="删除花种"><i class="fas fa-trash-alt"></i></button>
+                    </div>`;
+        });
+        html += `</div>`;
+        panel.innerHTML = html;
+
+        // 绑定点击详情与删除事件
+        document.querySelectorAll(".stat-flower-item").forEach(el => {
+            const flowerId = el.dataset.flowerId;
+            el.addEventListener("click", (e) => {
+                if (e.target.classList.contains("delete-flower-btn") || e.target.closest(".delete-flower-btn")) return;
+                showFlowerDetail(flowerId);
+            });
+            const delBtn = el.querySelector(".delete-flower-btn");
+            if (delBtn) {
+                delBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (confirm("删除该花种将会从所有成员的花园中移除，确定删除？")) {
+                        deleteFlower(flowerId);
+                    }
+                });
+            }
+        });
+    }
+
+    function showFlowerDetail(flowerId) {
+        const flower = currentData.flowerTypes.find(f => f.id === flowerId);
+        if (!flower) return;
+        const owners = currentData.members.filter(m => m.flowerIds.includes(flowerId)).map(m => m.name);
+        const modal = document.getElementById("detailModal");
+        const title = document.getElementById("detailTitle");
+        const content = document.getElementById("detailContent");
+        title.innerText = `🌸 ${flower.name} 详情`;
+
+        let ownerHtml = `<div><strong>品级：</strong> ${escapeHtml(flower.grade || '未设置')}</div>
+                         <div><img src="${escapeHtml(flower.imageUrl)}" style="max-width:100px; border-radius:30px; margin:10px 0;"></div>
+                         <div class="score-edit-area">
+                             <strong>竞赛分数：</strong>
+                             <span class="current-score-display">${flower.score}</span>
+                             <input type="text" class="score-edit-input no-spinner" value="${flower.score}" pattern="\d*" inputmode="numeric">
+                             <button class="update-score-btn" data-flower-id="${flower.id}">更新分数</button>
+                         </div>
+                         <div><strong>拥有者 (${owners.length}人):</strong></div>
+                         <div class="owner-list">${owners.length ? owners.map(o => `<div>🌿 ${escapeHtml(o)}</div>`).join('') : '暂无成员拥有'}</div>`;
+
+        content.innerHTML = ownerHtml;
+        modal.style.display = "flex";
+
+        const updateBtn = content.querySelector('.update-score-btn');
+        const scoreInput = content.querySelector('.score-edit-input');
+        const scoreDisplay = content.querySelector('.current-score-display');
+        if (updateBtn) {
+            updateBtn.addEventListener('click', () => {
+                let newScore = parseInt(scoreInput.value, 10);
+                if (isNaN(newScore)) {
+                    alert("请输入有效的数字分数");
+                    return;
+                }
+                updateFlowerScore(flowerId, newScore);
+                modal.style.display = "none";
+            });
+        }
+    }
+
+    // 根据花名搜索成员
+    function filterMembersByFlower(flowerName) {
+        if (!flowerName.trim()) return currentData.members;
+        const targetFlower = currentData.flowerTypes.find(ft => ft.name.toLowerCase().includes(flowerName.toLowerCase()));
+        if (!targetFlower) return [];
+        return currentData.members.filter(m => m.flowerIds.includes(targetFlower.id));
+    }
+
+    function getFilteredMembers() {
+        let filtered = currentData.members;
+        if (memberNameKeyword.trim()) {
+            filtered = filtered.filter(m => m.name.toLowerCase().includes(memberNameKeyword.toLowerCase()));
+        }
+        if (flowerNameKeyword.trim()) {
+            const flowerFiltered = filterMembersByFlower(flowerNameKeyword);
+            if (memberNameKeyword.trim()) {
+                filtered = filtered.filter(m => flowerFiltered.some(fm => fm.id === m.id));
+            } else {
+                filtered = flowerFiltered;
+            }
+        }
+        return filtered;
+    }
+
+    function renderMembers() {
+        const container = document.getElementById("membersGridContainer");
+        if (!container) return;
+        const filtered = getFilteredMembers();
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding: 3rem;">🌼 没有找到符合条件的成员 🌼</div>`;
+            return;
+        }
+        container.innerHTML = "";
+        filtered.forEach(member => {
+            const card = document.createElement("div");
+            card.className = "member-card";
+            card.dataset.id = member.id;
+
+            let flowersHtml = "";
+            if (member.flowerIds.length === 0) {
+                flowersHtml = `<div class="empty-flowers"><i class="fas fa-seedling"></i> 暂无鲜花，请添加</div>`;
+            } else {
+                member.flowerIds.forEach(fid => {
+                    const flower = currentData.flowerTypes.find(f => f.id === fid);
+                    if (!flower) return;
+                    flowersHtml += `
+                        <div class="flower-badge">
+                            <span>${escapeHtml(flower.name)}</span>
+                            <button class="remove-flower" data-flower-id="${fid}" title="移除"><i class="fas fa-times-circle"></i></button>
+                        </div>
+                    `;
+                });
+            }
+
+            const datalistId = `flower-datalist-${member.id}`;
+            let datalistOptions = "";
+            currentData.flowerTypes.forEach(flower => {
+                datalistOptions += `<option value="${escapeHtml(flower.name)}">${escapeHtml(flower.name)} (${flower.grade})</option>`;
+            });
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="member-name"><i class="fas fa-user-astronaut"></i> ${escapeHtml(member.name)}</div>
+                    <div class="member-actions">
+                        <button class="icon-btn edit-member" title="编辑名称"><i class="fas fa-edit"></i></button>
+                        <button class="icon-btn delete-member" title="删除成员"><i class="fas fa-user-minus"></i></button>
+                    </div>
+                </div>
+                <div class="flowers-list" id="flowers-list-${member.id}">
+                    ${flowersHtml}
+                </div>
+                <div class="add-flower-area">
+                    <input type="text" class="search-flower-input" list="${datalistId}" id="flower-search-${member.id}" placeholder="输入或搜索花种名称..." autocomplete="off">
+                    <datalist id="${datalistId}">
+                        ${datalistOptions}
+                    </datalist>
+                    <button class="add-flower-btn" data-memberid="${member.id}"><i class="fas fa-plus-circle"></i> 添加鲜花</button>
+                </div>
+                <div class="member-total">
+                    🌸 拥有 ${member.flowerIds.length} 种花
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // 绑定事件
+        document.querySelectorAll(".member-card").forEach(card => {
+            const memberId = card.dataset.id;
+            const member = currentData.members.find(m => m.id === memberId);
+            if (!member) return;
+
+            card.querySelector(".edit-member")?.addEventListener("click", () => {
+                const newName = prompt("输入新昵称:", member.name);
+                if (newName && newName.trim()) {
+                    modifyData(() => {
+                        member.name = newName.trim();
+                    });
+                }
+            });
+            card.querySelector(".delete-member")?.addEventListener("click", () => {
+                if (confirm(`确定移除成员「${member.name}」吗？`)) {
+                    modifyData(() => {
+                        const idx = currentData.members.findIndex(m => m.id === memberId);
+                        if (idx !== -1) currentData.members.splice(idx, 1);
+                    });
+                }
+            });
+            card.querySelectorAll(".remove-flower").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const flowerId = btn.dataset.flowerId;
+                    modifyData(() => {
+                        const idx = member.flowerIds.indexOf(flowerId);
+                        if (idx !== -1) member.flowerIds.splice(idx, 1);
+                    });
+                });
+            });
+            const addBtn = card.querySelector(".add-flower-btn");
+            const searchInput = card.querySelector(`.search-flower-input`);
+            addBtn?.addEventListener("click", () => {
+                const flowerName = searchInput.value.trim();
+                if (!flowerName) {
+                    alert("请输入或选择花种名称");
+                    return;
+                }
+                const matchedFlower = currentData.flowerTypes.find(f => f.name.toLowerCase() === flowerName.toLowerCase());
+                if (!matchedFlower) {
+                    alert(`未找到名为“${flowerName}”的花种，请先上传或从列表中选择。`);
+                    return;
+                }
+                if (member.flowerIds.includes(matchedFlower.id)) {
+                    alert("该成员已经拥有此花种！");
+                    return;
+                }
+                modifyData(() => {
+                    member.flowerIds.push(matchedFlower.id);
+                });
+                searchInput.value = "";
+            });
+        });
+    }
+
+    function renderAll() {
+        renderGlobalStats();
+        renderMembers();
+    }
+
+    // ------------------- 添加花种模态框 -------------------
+    function openFlowerModal() {
+        const modal = document.getElementById("flowerModal");
+        const nameInput = document.getElementById("newFlowerName");
+        const gradeSelect = document.getElementById("flowerGrade");
+        const scoreInput = document.getElementById("flowerScore");
+        const fileInput = document.getElementById("flowerImageUpload");
+        const previewDiv = document.getElementById("flowerPreview");
+        nameInput.value = "";
+        gradeSelect.value = "红花";
+        scoreInput.value = "";
+        fileInput.value = "";
+        previewDiv.innerHTML = "";
+        modal.style.display = "flex";
+
+        fileInput.onchange = function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith("image/")) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    previewDiv.innerHTML = `<img src="${ev.target.result}" style="max-width:80px; border-radius:30px;">`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewDiv.innerHTML = "";
+            }
+        };
+        const confirmHandler = () => {
+            const flowerName = nameInput.value.trim();
+            if (!flowerName) { alert("请输入花种名称"); return; }
+            const grade = gradeSelect.value;
+            let score = parseInt(scoreInput.value, 10);
+            if (isNaN(score)) score = 0;
+            let imageData = "https://placehold.co/60x60/cce6cc/3c8c40?text=🌸";
+            if (fileInput.files.length > 0 && fileInput.files[0].type.startsWith("image/")) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    imageData = ev.target.result;
+                    addFlowerType(flowerName, imageData, grade, score);
+                    closeModal();
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                addFlowerType(flowerName, imageData, grade, score);
+                closeModal();
+            }
+        };
+        const confirmBtn = document.getElementById("confirmAddFlowerBtn");
+        const cancelBtn = document.getElementById("cancelModalBtn");
+        confirmBtn.onclick = confirmHandler;
+        cancelBtn.onclick = closeModal;
+        function closeModal() {
+            modal.style.display = "none";
+            confirmBtn.onclick = null;
+            cancelBtn.onclick = null;
+            fileInput.onchange = null;
+        }
+    }
+
+    // ------------------- 分享链接 -------------------
+    function copyShareLink() {
+        const link = window.location.href;
+        navigator.clipboard.writeText(link).then(() => {
+            alert("分享链接已复制！其他人打开此链接将看到当前的花园数据。");
+        }).catch(() => alert("复制失败，可手动复制地址栏链接"));
+    }
+
+    // ------------------- 工具函数 -------------------
+    function escapeHtml(str) {
+        if (!str) return "";
+        return String(str).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // ------------------- 搜索绑定 -------------------
+    function bindSearch() {
+        const memberSearch = document.getElementById("searchMemberInput");
+        const flowerSearch = document.getElementById("searchByFlowerInput");
+        memberSearch.addEventListener("input", (e) => { memberNameKeyword = e.target.value; renderMembers(); });
+        flowerSearch.addEventListener("input", (e) => { flowerNameKeyword = e.target.value; renderMembers(); });
+    }
+
+    // ------------------- 初始化 -------------------
+    async function init() {
+        await initGuildId();
+        startPolling();
+        bindSearch();
+        document.getElementById("addMemberBtn").addEventListener("click", addNewMember);
+        document.getElementById("addFlowerTypeBtn").addEventListener("click", openFlowerModal);
+        document.getElementById("shareLinkBtn").addEventListener("click", copyShareLink);
+        document.getElementById("closeDetailBtn").addEventListener("click", () => {
+            document.getElementById("detailModal").style.display = "none";
+        });
+        renderAll();
+    }
+    init();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "guilds": {
+    "28d33902": {
+      "flowerTypes": [
+        {
+          "id": "f1",
+          "name": "玫瑰",
+          "imageUrl": "https://placehold.co/60x60/ffb7b7/ff4d4d?text=🌹",
+          "grade": "红花",
+          "score": 85
+        },
+        {
+          "id": "f2",
+          "name": "向日葵",
+          "imageUrl": "https://placehold.co/60x60/f9e79f/f1c40f?text=🌻",
+          "grade": "普花",
+          "score": 60
+        },
+        {
+          "id": "f3",
+          "name": "郁金香",
+          "imageUrl": "https://placehold.co/60x60/e8b4b4/d35400?text=🌷",
+          "grade": "橙花",
+          "score": 120
+        },
+        {
+          "id": "f4",
+          "name": "百合",
+          "imageUrl": "https://placehold.co/60x60/f5c6a0/e67e22?text=🌸",
+          "grade": "红花",
+          "score": 92
+        }
+      ],
+      "members": [
+        {
+          "id": "m1",
+          "name": "园丁·小鹿",
+          "flowerIds": [
+            "f1",
+            "f2"
+          ]
+        },
+        {
+          "id": "m2",
+          "name": "花灵·莉莉安",
+          "flowerIds": [
+            "f1",
+            "f4",
+            "f3"
+          ]
+        },
+        {
+          "id": "m3",
+          "name": "园艺·墨菲",
+          "flowerIds": [
+            "f2",
+            "f3"
+          ]
+        },
+        {
+          "id": "m4",
+          "name": "种花·阿桃",
+          "flowerIds": [
+            "f4"
+          ]
+        }
+      ]
+    }
+  }
+}
